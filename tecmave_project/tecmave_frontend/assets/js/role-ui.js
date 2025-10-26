@@ -84,80 +84,52 @@
           </div>
         </div>
         <div id="panel-cliente" class="role-only-client" style="margin-bottom:12px;">
+          <div id="promo-revision-banner" class="card promo-banner">
+             <span id="close-promo-banner" class="close-button">&times;</span>
+             <h3>Revisión Completa</h3>
+             <p>Tu seguridad es nuestra prioridad. Te ofrecemos una revisión de 50 puntos completamente gratuita. ¡Agenda tu cita hoy!</p>
+          </div>
           <h2 style="margin:0 0 12px 0;">Tu taller hoy</h2>
           <div class="grid" style="grid-template-columns: repeat(3, minmax(260px,1fr));">
             <div class="card"><div class="kpi"><div><div class="subtle">Próxima cita</div><div class="value">Jue 10:30</div></div><span class="badge ok">Confirmada</span></div></div>
             <div class="card"><div class="kpi"><div><div class="subtle">Mis vehículos</div><div class="value">3</div></div><span class="badge">2 en taller</span></div></div>
             <div class="card"><div class="kpi"><div><div class="subtle">Balance del mes</div><div class="value">₡180.000</div></div><span class="badge">Pagado</span></div></div>
           </div>
+          <div class="admin-dashboard-table-container" style="margin-top: 20px;">
+            <h3>Estado del servicio</h3>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Placa</th>
+                  <th>Ingreso</th>
+                  <th>Entrega estimada</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ABC123</td>
+                  <td>2025-07-25</td>
+                  <td>2025-07-31</td>
+                  <td>En proceso</td>
+                </tr>
+                <tr>
+                  <td>XYZ987</td>
+                  <td>2025-07-20</td>
+                  <td>2025-07-30</td>
+                  <td>Listo</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="reminders-section">
+                Recordatorios: a 6 meses. <button class="btn btn-secondary">Activar 6 meses</button>
+            </div>
+          </div>
         </div>`;
       main.prepend(wrap);
       const isAdmin = role==='admin';
       document.getElementById('panel-admin').style.display = isAdmin?'':'none';
       document.getElementById('panel-cliente').style.display = isAdmin?'none':'';
-
-      // Initialize admin chart if it exists
-      if (isAdmin) {
-        const ctx = document.getElementById('adminChartServicios')?.getContext('2d');
-        if (ctx) {
-          new Chart(ctx, {
-            type: 'bar',
-            data: {
-              labels: ['Aceite', 'Frenos', 'Alineación', 'Diagnóstico', 'Batería'],
-              datasets: [{
-                label: 'Servicios Realizados',
-                data: [45, 30, 20, 15, 10],
-                backgroundColor: [
-                  'rgba(37, 99, 235, 0.8)',
-                  'rgba(239, 68, 68, 0.8)',
-                  'rgba(34, 197, 94, 0.8)',
-                  'rgba(245, 158, 11, 0.8)',
-                  'rgba(148, 163, 184, 0.8)'
-                ],
-                borderColor: [
-                  'rgba(37, 99, 235, 1)',
-                  'rgba(239, 68, 68, 1)',
-                  'rgba(34, 197, 94, 1)',
-                  'rgba(245, 158, 11, 1)',
-                  'rgba(148, 163, 184, 1)'
-                ],
-                borderWidth: 1,
-                borderRadius: 8
-              }]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: {
-                legend: {
-                  labels: {
-                    color: '#e6ebf5' // text color from dashboard.css --text
-                  }
-                }
-              },
-              scales: {
-                x: {
-                  grid: {
-                    color: 'rgba(255,255,255,0.08)' // grid color from dashboard.css
-                  },
-                  ticks: {
-                    color: '#a8b3c7' // muted color from dashboard.css
-                  }
-                },
-                y: {
-                  grid: {
-                    color: 'rgba(255,255,255,0.08)' // grid color from dashboard.css
-                  },
-                  ticks: {
-                    color: '#a8b3c7', // muted color from dashboard.css
-                    beginAtZero: true
-                  }
-                }
-              }
-            }
-          });
-        }
-      }
     }
   }
 

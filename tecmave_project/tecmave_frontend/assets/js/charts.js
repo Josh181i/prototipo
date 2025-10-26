@@ -1,10 +1,124 @@
+(function() {
+    // Helper to get CSS variables
+    const getCssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-(function(){
-  const primary = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#2563eb';
-  const text = getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#e6e9f5';
-  const grid = 'rgba(255,255,255,0.08)';
-  function ctx(id){return document.getElementById(id)?.getContext('2d')}
-  const c1=ctx('chartIngresos'); if(c1) new Chart(c1,{type:'line',data:{labels:['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],datasets:[{label:'Ingresos (₡)',data:[900,1100,980,1200,1250,1420,1350,1500,1470,1600,1720,1810],borderColor:primary,backgroundColor:'rgba(14,165,233,.20)',tension:.35,fill:true,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:text}}},scales:{x:{grid:{color:grid},ticks:{color:'#a8b3c7'}},y:{grid:{color:grid},ticks:{color:'#a8b3c7'}}}}});
-  const c2=ctx('chartCitas'); if(c2) new Chart(c2,{type:'bar',data:{labels:['S1','S2','S3','S4','S5','S6','S7','S8'],datasets:[{label:'Citas',data:[22,18,25,27,24,29,31,28],backgroundColor:'rgba(14,165,233,.6)',borderColor:primary,borderWidth:1,borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:text}}},scales:{x:{grid:{color:grid},ticks:{color:'#a8b3c7'}},y:{grid:{color:grid},ticks:{color:'#a8b3c7'},beginAtZero:true}}}});
-  const c3=ctx('chartServicios'); if(c3) new Chart(c3,{type:'doughnut',data:{labels:['Aceite','Alineado','Balanceo','Frenos','Diag.'],datasets:[{data:[35,22,14,18,11],backgroundColor:['rgba(14,165,233,.8)','rgba(245,158,11,.8)','rgba(34,197,94,.8)','rgba(239,68,68,.8)','rgba(148,163,184,.8)'],borderColor:'rgba(255,255,255,.08)',borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:text}}},cutout:'60%'}});
+    // Chart colors from CSS variables
+    const primaryColor = getCssVar('--primary') || '#2563eb';
+    const textColor = getCssVar('--text') || '#e6ebf5';
+    const mutedColor = getCssVar('--muted') || '#a8b3c7';
+    const gridColor = 'rgba(255, 255, 255, 0.08)';
+    const primaryGradient = (ctx) => {
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(37, 99, 235, 0.5)');
+        gradient.addColorStop(1, 'rgba(37, 99, 235, 0)');
+        return gradient;
+    };
+
+    // Common Chart Options
+    const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                labels: {
+                    color: textColor,
+                    font: {
+                        size: 14,
+                        family: "Inter, sans-serif"
+                    }
+                }
+            }
+        },
+        scales: {
+            x: {
+                grid: {
+                    color: gridColor,
+                    borderColor: gridColor
+                },
+                ticks: {
+                    color: mutedColor,
+                    font: {
+                        size: 12,
+                        family: "Inter, sans-serif"
+                    }
+                }
+            },
+            y: {
+                grid: {
+                    color: gridColor,
+                    borderColor: gridColor
+                },
+                ticks: {
+                    color: mutedColor,
+                    font: {
+                        size: 12,
+                        family: "Inter, sans-serif"
+                    }
+                }
+            }
+        }
+    };
+
+    // Chart: Ingresos (Payments) - Line Chart
+    const chartIngresosCtx = document.getElementById('chartIngresos')?.getContext('2d');
+    if (chartIngresosCtx) {
+        new Chart(chartIngresosCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Income (₡)',
+                    data: [1200, 1100, 1300, 1500, 1800, 1950, 1850, 2100, 2300, 2500, 2800, 3000],
+                    borderColor: primaryColor,
+                    backgroundColor: primaryGradient(chartIngresosCtx.canvas.getContext('2d')),
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: primaryColor,
+                    pointBorderColor: '#fff',
+                    pointHoverRadius: 7,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                ...commonOptions,
+                plugins: {
+                    ...commonOptions.plugins,
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleFont: { size: 16 },
+                        bodyFont: { size: 14 },
+                        callbacks: {
+                            label: (context) => `₡${context.raw.toLocaleString()}`
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Chart: Servicios Populares (Admin Dashboard) - Bar Chart
+    const adminChartServiciosCtx = document.getElementById('adminChartServicios')?.getContext('2d');
+    if (adminChartServiciosCtx) {
+        new Chart(adminChartServiciosCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Oil Change', 'Brakes', 'Alignment', 'Diagnostics', 'Battery'],
+                datasets: [{
+                    label: 'Services Rendered',
+                    data: [50, 35, 25, 20, 15],
+                    backgroundColor: 'rgba(37, 99, 235, 0.7)',
+                    borderColor: primaryColor,
+                    borderWidth: 2,
+                    borderRadius: 8,
+                    hoverBackgroundColor: 'rgba(37, 99, 235, 1)'
+                }]
+            },
+            options: {
+                ...commonOptions,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
 })();

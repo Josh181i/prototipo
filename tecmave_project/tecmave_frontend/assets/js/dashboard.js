@@ -22,4 +22,14 @@ document.addEventListener('DOMContentLoaded', () => {
       overlay.classList.remove('active');
     });
   }
+
+  // Close promo banner
+  const closePromoBanner = document.getElementById('close-promo-banner');
+  const promoBanner = document.getElementById('promo-revision-banner');
+
+  if (closePromoBanner && promoBanner) {
+    closePromoBanner.addEventListener('click', () => {
+      promoBanner.style.display = 'none';
+    });
+  }
 });

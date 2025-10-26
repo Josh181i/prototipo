@@ -8,8 +8,7 @@
     // OpenAI API Configuration - ¡IMPORTANTE! CONFIGURA TU API KEY
     const CHATBOT_API = {
         endpoint: 'https://api.openai.com/v1/chat/completions',
-        // ⚠️ ⚠️ ⚠️ REEMPLAZA ESTO CON TU API KEY REAL ⚠️ ⚠️ ⚠️
-        apiKey: 'YOUR_OPENAI_API_KEY', // 👈 ¡ESTO DEBE SER TU KEY VÁLIDA!
+        apiKey: 'YOUR_OPENAI_API_KEY',
 
         async sendMessage(message, conversationHistory = []) {
             console.log("Enviando mensaje:", message);
