@@ -23,6 +23,11 @@ body {
     z-index: 1000;
     background: rgba(0,0,0,0.5);
     padding: 1rem 0;
+    transition: background-color 0.3s ease;
+}
+
+.home-header.scrolled {
+    background-color: rgba(0,0,0,0.8);
 }
 
 .home-nav {
@@ -44,6 +49,23 @@ body {
     text-decoration: none;
     margin: 0 1rem;
     font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
 }
 
 .btn-primary {
@@ -53,6 +75,11 @@ body {
     border-radius: var(--radius);
     text-decoration: none;
     font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #c10500;
 }
 
 .home-hero {
@@ -63,16 +90,19 @@ body {
     justify-content: center;
     text-align: center;
     color: var(--light);
+    overflow: hidden;
 }
 
 .hero-video {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
     z-index: -2;
+    transform: translateX(-50%) translateY(-50%);
 }
 
 .hero-overlay {
@@ -83,6 +113,10 @@ body {
     height: 100%;
     background: rgba(0,0,0,0.6);
     z-index: -1;
+}
+
+.hero-content {
+    animation: fadeIn 1s ease-in-out;
 }
 
 .hero-title {
@@ -103,6 +137,11 @@ body {
     text-decoration: none;
     font-weight: 600;
     font-size: 1.2rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-hero-primary:hover {
+    background-color: #c10500;
 }
 
 .services-section {
@@ -130,6 +169,12 @@ body {
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.2);
 }
 
 .home-footer {
@@ -137,4 +182,13 @@ body {
     color: var(--light);
     text-align: center;
     padding: 2rem 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }

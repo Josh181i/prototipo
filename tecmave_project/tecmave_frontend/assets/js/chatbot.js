@@ -8,7 +8,7 @@
     // OpenAI API Configuration - ¡IMPORTANTE! CONFIGURA TU API KEY
     const CHATBOT_API = {
         endpoint: 'https://api.openai.com/v1/chat/completions',
-        apiKey: 'YOUR_OPENAI_API_KEY',
+        apiKey: 'DEBES_INTRODUCIR_TU_API_KEY',
 
         async sendMessage(message, conversationHistory = []) {
             console.log("Enviando mensaje:", message);
@@ -478,66 +478,50 @@ EMERGENCIAS COMUNES:
         chatBody.scrollTop = chatBody.scrollHeight;
     }
 
-    // Función para generar botones de preguntas predefinidas
-    function generateQuickReplies(questions) {
-        const quickRepliesContainer = document.createElement('div');
-        quickRepliesContainer.className = 'quick-replies-container';
-        quickRepliesContainer.style.cssText = `
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
-            justify-content: flex-start;
-        `;
-
-        questions.forEach(question => {
-            const button = document.createElement('button');
-            button.textContent = question;
-            button.className = 'quick-reply-button';
-            button.style.cssText = `
-                padding: 8px 14px;
-                background: rgba(255, 255, 255, 0.9);
-                border: 1px solid rgba(220, 38, 38, 0.2);
-                border-radius: 18px;
-                color: var(--primary);
-                font-size: 0.85rem;
-                font-weight: 500;
-                cursor: pointer;
-                transition: all 0.2s ease-in-out;
-                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-            `;
-            button.addEventListener('mouseover', () => {
-                button.style.transform = 'translateY(-2px)';
-                button.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.1)';
-            });
-            button.addEventListener('mouseout', () => {
-                button.style.transform = 'translateY(0)';
-                button.style.boxShadow = '0 2px 5px rgba(0, 0, 0, 0.05)';
-            });
-            button.addEventListener('click', () => {
-                chatInput.value = question;
-                sendMessage();
-            });
-
-            quickRepliesContainer.appendChild(button);
-        });
-
-        chatMessages.appendChild(quickRepliesContainer);
-        scrollToBottom();
-    }
-
-    // Preguntas predefinidas iniciales
-    const initialQuestions = [
-        '¿Cuáles son sus horarios?',
-        '¿Qué servicios ofrecen?',
-        'Necesito una cotización',
-        'Agendar una cita'
+    // Quick replies mejoradas
+    const quickReplies = [
+        '🚨 Llanta reventada',
+        '🔧 Ruido en frenos',
+        '📞 Contacto emergencia',
+        '📍 Ubicación',
+        '💰 Cotización'
     ];
 
-    // Mostrar preguntas iniciales después del mensaje de bienvenida
     setTimeout(() => {
-        if (conversationHistory.length <= 1) {
-            generateQuickReplies(initialQuestions);
+        if (conversationHistory.length === 1) {
+            const quickRepliesContainer = document.createElement('div');
+            quickRepliesContainer.style.cssText = `
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-top: 12px;
+                justify-content: center;
+            `;
+
+            quickReplies.forEach(reply => {
+                const button = document.createElement('button');
+                button.textContent = reply;
+                button.style.cssText = `
+                    padding: 6px 12px;
+                    background: rgba(220,38,38,0.1);
+                    border: 1px solid rgba(220,38,38,0.2);
+                    border-radius: 15px;
+                    color: var(--primary);
+                    font-size: 0.8rem;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    white-space: nowrap;
+                `;
+                button.addEventListener('click', () => {
+                    chatInput.value = reply.replace(/[🚨🔧📞📍💰]/g, '').trim();
+                    sendMessage();
+                });
+
+                quickRepliesContainer.appendChild(button);
+            });
+
+            chatMessages.appendChild(quickRepliesContainer);
+            scrollToBottom();
         }
-    }, 2500);
+    }, 3000);
 })();
