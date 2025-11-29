@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estadísticas | TECMAVE CR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+        <div class="brand"><img src="../assets/img/tecmave_logo_innovacion.jpg" alt=""><span>Tecmave</span></div>
+        <div class="subtle">Gestión</div>
+        <nav class="nav"></nav>
+    </aside>
+
+    <header class="topbar">
+      <button class="iconbtn" data-toggle-sidebar><i class="fa-solid fa-bars"></i></button>
+      <div id="site-header" class="brand2">
+          <img class="logo-xs" src="../assets/img/tecmave_logo_innovacion.jpg" alt="Tecmave" style="width:20px;height:20px;border-radius:6px;margin-right:6px;">
+          <span>Estadísticas | TECMAVE CR</span>
+      </div>
+      <div class="search">
+        <input type="search" placeholder="Buscar...">
+      </div>
+      <button class="iconbtn"><i class="fa-regular fa-bell"></i></button>
+      <button class="iconbtn"><i class="fa-regular fa-user"></i> <span id="user-display-name">Admin</span></button>
+    </header>
+
+    <main class="main">
+        <div class="header">
+            <h1 class="header-title">Overview</h1>
+            <div class="header-actions">
+                <button class="btn">Jan 01 - Jul 31</button>
+                <button class="btn">Aug 01 - Dec 31</button>
+            </div>
+        </div>
+        <section class="grid-container">
+            <div class="main-chart-card">
+                <h2 class="card-title">Payments</h2>
+                <div class="chart-container">
+                    <canvas id="chartIngresos"></canvas>
+                </div>
+            </div>
+            <div class="stats-cards-container">
+                <div class="stat-card">
+                    <h3 class="stat-title">Gross Volume</h3>
+                    <p class="stat-value">$41,5K</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="stat-title">Retention</h3>
+                    <p class="stat-value">42%</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="stat-title">Transactions</h3>
+                    <p class="stat-value">106k</p>
+                </div>
+            </div>
+        </section>
+    </main>
+  </div>
+  <script src="../assets/js/dashboard.js"></script>
+  <script src="../assets/js/role-ui.js"></script>
+  <script src="../assets/js/charts.js"></script>
+</body>
+</html>
